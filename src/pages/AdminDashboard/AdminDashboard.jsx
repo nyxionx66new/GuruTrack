@@ -47,6 +47,8 @@ import {
   Filler
 } from 'chart.js'
 import { ADMIN_DATA } from '../../config/mockData'
+import AdminUserManagement from '../../components/AdminUserManagement/AdminUserManagement'
+import AdminSettings from '../../components/AdminSettings/AdminSettings'
 import './AdminDashboard.css'
 
 // Register Chart.js components
@@ -229,7 +231,7 @@ const AdminDashboard = () => {
       case 'dashboard':
         return renderDashboardContent()
       case 'teachers':
-        return renderTeachersContent()
+        return <AdminUserManagement />
       case 'students':
         return renderStudentsContent()
       case 'analytics':
@@ -237,7 +239,7 @@ const AdminDashboard = () => {
       case 'reports':
         return renderReportsContent()
       case 'settings':
-        return renderSettingsContent()
+        return <AdminSettings />
       default:
         return renderDashboardContent()
     }

@@ -1,14 +1,17 @@
 import React, { useState, useEffect } from 'react'
-import { Link, useLocation } from 'react-router-dom'
-import { Menu, X, Sun, Moon, ArrowLeft } from 'lucide-react'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { Menu, X, Sun, Moon, ArrowLeft, LogOut, User } from 'lucide-react'
 import { useTheme } from '../../context/ThemeContext'
+import { useAuth } from '../../context/AuthContext'
 import './Navbar.css'
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const { isDark, toggleTheme } = useTheme()
+  const { user, isAuthenticated, logout } = useAuth()
   const location = useLocation()
+  const navigate = useNavigate()
 
   useEffect(() => {
     const handleScroll = () => {
@@ -39,6 +42,23 @@ const Navbar = () => {
   const isLoginPage = location.pathname === '/login'
   const isDashboardPage = location.pathname.includes('/dashboard')
 
+  const handleLogout = async () => {
+    try {
+      await logout()
+      navigate('/')
+    } catch (error) {
+      console.error('Logout error:', error)
+    }
+  }
+
+  const navigateToDashboard = () => {
+    if (user?.userType === 'admin') {
+      navigate('/dashboard/admin')
+    } else {
+      navigate('/dashboard/teacher')
+    }
+  }
+
   return (
     <nav className={`navbar ${isScrolled ? 'scrolled' : ''} ${isLoginPage ? 'login-nav' : ''}`}>
       <div className="navbar-container">
@@ -53,7 +73,7 @@ const Navbar = () => {
           </Link>
         )}
         
-        {!isLoginPage && !isDashboardPage && (
+        {!isLoginPage && !isDashboardPage && !isAuthenticated && (
           <div className="navbar-menu">
             <div className="nav-links">
               <Link to="/" className="nav-link">Home</Link>
@@ -85,6 +105,38 @@ const Navbar = () => {
               <Link to="/login" className="nav-cta">
                 <span>Get Started</span>
               </Link>
+            </div>
+          </div>
+        )}
+
+        {!isLoginPage && !isDashboardPage && isAuthenticated && (
+          <div className="navbar-menu">
+            <div className="nav-links">
+              <Link to="/" className="nav-link">Home</Link>
+              <button 
+                onClick={navigateToDashboard}
+                className="nav-link nav-button"
+              >
+                Dashboard
+              </button>
+            </div>
+            
+            <div className="nav-actions">
+              <button 
+                className="theme-toggle"
+                onClick={toggleTheme}
+                aria-label="Toggle theme"
+              >
+                {isDark ? <Sun size={18} /> : <Moon size={18} />}
+              </button>
+              
+              <div className="user-menu">
+                <span className="user-name">{user?.name}</span>
+                <button onClick={handleLogout} className="nav-cta logout-btn" data-testid="logout-btn">
+                  <LogOut size={16} />
+                  <span>Logout</span>
+                </button>
+              </div>
             </div>
           </div>
         )}

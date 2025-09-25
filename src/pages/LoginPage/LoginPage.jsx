@@ -3,7 +3,6 @@ import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { Eye, EyeOff, Mail, Lock, ArrowRight, Sparkles, Shield, User, Building } from 'lucide-react'
 import { useTheme } from '../../context/ThemeContext'
 import { useAuth } from '../../context/AuthContext'
-import { DEMO_ACCOUNTS } from '../../config/mockData'
 import './LoginPage.css'
 
 const LoginPage = () => {
@@ -33,15 +32,7 @@ const LoginPage = () => {
     })
   }
 
-  const fillDemoCredentials = (userType) => {
-    const demoAccount = DEMO_ACCOUNTS[userType]
-    setFormData({
-      email: demoAccount.email,
-      password: demoAccount.password,
-      userType: demoAccount.userType
-    })
-    setError('')
-  }
+  // Demo credentials removed - use real Firebase authentication
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -84,27 +75,12 @@ const LoginPage = () => {
               Access your personalized dashboard and unlock your teaching potential
             </p>
             
-            {/* Demo Account Buttons */}
-            <div className="demo-accounts">
-              <p className="demo-label">Try Demo Accounts:</p>
-              <div className="demo-buttons">
-                <button 
-                  type="button" 
-                  className="demo-btn teacher-demo"
-                  onClick={() => fillDemoCredentials('teacher')}
-                >
-                  <User size={16} />
-                  Teacher Demo
-                </button>
-                <button 
-                  type="button" 
-                  className="demo-btn admin-demo"
-                  onClick={() => fillDemoCredentials('admin')}
-                >
-                  <Building size={16} />
-                  Admin Demo
-                </button>
-              </div>
+            {/* Account Information */}
+            <div className="account-info">
+              <p className="info-label">Need an account?</p>
+              <p className="info-text">
+                Contact your administrator to create your teacher or admin account.
+              </p>
             </div>
           </div>
 
